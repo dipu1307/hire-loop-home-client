@@ -1,4 +1,15 @@
+"use client";
+
+import { motion } from "motion/react";
 import { Magnifier } from "@gravity-ui/icons";
+
+import {
+  fadeUp,
+  heroContainer,
+  trendingItem,
+  typewriterContainer,
+  typewriterCharacter,
+} from "@/lib/animation";
 
 export default function HeroSection() {
   const trendingJobs = [
@@ -6,38 +17,80 @@ export default function HeroSection() {
     "AI Engineering",
     "DevOps Engineer",
   ];
+  const badgeText = "50,000+ NEW JOBS THIS MONTH";
 
   return (
     <section className="relative z-10 bg-black px-5 pb-7 pt-20 text-white sm:pt-24">
       {/* Hero Content Container */}
-      <div className="mx-auto flex max-w-5xl flex-col items-center">
+      <motion.div
+        variants={heroContainer}
+        initial="hidden"
+        animate="visible"
+        className="mx-auto flex max-w-5xl flex-col items-center"
+      >
         {/* Jobs Badge */}
-        <div className="mb-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
-          <span className="text-sm">💼</span>
 
-          <p className="text-[10px] font-medium tracking-wider text-white/60 sm:text-xs">
-            <span className="font-bold text-white">50,000+</span> NEW JOBS THIS
-            MONTH
-          </p>
-        </div>
+        <motion.div
+          variants={fadeUp}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium tracking-wide text-white/80"
+        >
+          <span>💼</span>
+
+          <motion.span
+            aria-label={badgeText}
+            className="inline"
+            variants={typewriterContainer}
+            initial="hidden"
+            animate="visible"
+          >
+            <span aria-hidden="true">
+              {Array.from(badgeText).map((char, index) => (
+                <motion.span
+                  key={`${char}-${index}`}
+                  variants={typewriterCharacter}
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
+            </span>
+
+            <motion.span
+              aria-hidden="true"
+              className="ml-0.5 inline-block h-3 w-[2px] bg-blue-500 align-middle"
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{
+                duration: 0.8,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+          </motion.span>
+        </motion.div>
 
         {/* Main Heading */}
-        <h1 className="max-w-3xl text-center text-[30px] font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[52px]">
+        <motion.h1
+          variants={fadeUp}
+          className="max-w-3xl text-center text-[30px] font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[52px]"
+        >
           Find Your Dream{" "}
           <span className="bg-gradient-to-r from-violet-300 to-violet-500 bg-clip-text text-transparent">
             Job
           </span>{" "}
           Today
-        </h1>
+        </motion.h1>
 
         {/* Description */}
-        <p className="mt-4 max-w-xl text-center text-sm leading-6 text-white/50 sm:text-base">
+        <motion.p
+          variants={fadeUp}
+          className="mt-4 max-w-xl text-center text-sm leading-6 text-white/50 sm:text-base"
+        >
           HireLoop connects top talent with world-class companies. Browse
           thousands of curated opportunities and land your next role — faster.
-        </p>
+        </motion.p>
 
         {/* Job Search Form */}
-        <form
+        <motion.form
+          variants={fadeUp}
           action="/jobs"
           method="GET"
           className="mt-7 flex w-full max-w-[430px] flex-col gap-2 rounded-2xl border border-white/10 bg-[#171717] p-2 shadow-[0_0_35px_rgba(99,65,255,0.12)] sm:flex-row sm:items-center lg:max-w-[760px]"
@@ -76,32 +129,40 @@ export default function HeroSection() {
           </div>
 
           {/* Search Button */}
-          <button
+          <motion.button
             type="submit"
             aria-label="Search jobs"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             className="flex h-11 w-full shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-violet-600/20 transition hover:brightness-110 sm:w-11"
           >
             <Magnifier width={20} height={20} />
-          </button>
-        </form>
+          </motion.button>
+        </motion.form>
 
         {/* Trending Positions */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <motion.div
+          variants={fadeUp}
+          className="mt-4 flex flex-wrap items-center justify-center gap-2"
+        >
           <span className="mr-1 text-[11px] text-white/40">
             Trending Position
           </span>
 
           {trendingJobs.map((job) => (
-            <a
+            <motion.a
               key={job}
               href={`/jobs?q=${encodeURIComponent(job)}`}
+              variants={trendingItem}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.97 }}
               className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[10px] font-medium text-white/80 transition hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-white"
             >
               {job}
-            </a>
+            </motion.a>
           ))}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
